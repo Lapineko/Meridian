@@ -66,7 +66,7 @@ L'interface est dessinée nativement en **C++20 + Win32 + GDI+**, sans dépendre
 
 1. Télécharger `Meridian-0.1.0-windows-x64.zip` depuis la page [Releases](https://github.com/Lapineko/Meridian/releases) de ce dépôt.
 2. **Extraire complètement** l'archive dans un dossier quelconque, en conservant `Meridian.exe` à sa place relative aux dossiers `engine/`, `data/` et `assets/`.
-3. Double-cliquer sur `Meridian.exe` pour le lancer (la langue de l'interface suit le système ; le bouton de langue en haut à droite permet de la changer).
+3. Double-cliquer sur `Meridian.exe` pour le lancer (la langue de l'interface suit le système ; le bouton de langue situé à gauche de la barre d'onglets supérieure permet de la changer).
 4. Connecter l'iPhone au PC avec un câble USB, déverrouiller le téléphone et toucher **« Faire confiance à cet ordinateur »** dans la boîte de dialogue.
 5. Vérifier que le mode développeur est activé sur l'appareil (voir la section « Mode développeur » ci-dessous), puis cliquer sur **« Scan Devices »**.
 6. Sélectionner l'appareil dans la liste déroulante, puis cliquer sur un préréglage de site, cliquer sur **« You Are Here »** pour remplir une coordonnée approximative issue du réseau actuel, ou saisir directement des coordonnées WGS 84, et enfin cliquer sur **« Start Simulation »**.
@@ -93,7 +93,7 @@ Le logiciel peut envoyer une demande d'activation du mode développeur à l'appa
 - **Principe de fonctionnement** : l'outil appelle l'interface système de simulation de localisation via le protocole DVT standard, en modifiant la coordonnée GPS simulée rapportée par l'appareil. Un appel d'interface réussi signifie seulement que le flux du protocole s'est terminé — **ce n'est pas une vérification indépendante de la position réelle de l'appareil**.
 - **Versions du système** : le code source impose **iOS 17.4 ou ultérieur** (les versions antérieures sont explicitement refusées). La disponibilité sur les versions plus récentes dépend de la prise en charge par `pymobiledevice3 11.12.5` et de l'image disque de développement personnalisée (DDI) correspondante ; la première connexion peut nécessiter le téléchargement via le réseau d'une image correspondant à la version iOS actuelle.
 - **État de la vérification** : les tests unitaires s'exécutent sur des appareils simulés et couvrent la validation des coordonnées, la découverte anonyme d'appareils, la restauration de session, la détection de déconnexion, etc. ; **le comportement GPS réel et la compatibilité avec les dernières versions d'iOS n'ont pas été vérifiés sur du matériel réel** — voir [docs/verification.md](../verification.md). Ce document ne constitue aucune garantie de compatibilité ou de réussite.
-- **Restrictions des services régionaux** : simuler des coordonnées GPS **ne déverrouille pas, et ne promet pas de déverrouiller, de service système soumis à des restrictions régionales** (comme Apple Intelligence). La disponibilité de ces fonctions dépend de la puce de l'appareil, de la version d'iOS, de la langue du système, des réglages Siri et des politiques côté serveur d'Apple. Selon la [documentation officielle d'Apple](https://support.apple.com/fr-fr/121115), les iPhone vendus en Chine continentale (numéros de modèle terminant par CH/A) subissent des restrictions spécifiques au niveau matériel et des services ; cet outil **ne modifie pas la région du compte Apple, n'altère pas la région de vente du matériel et ne peut pas contourner l'autorisation système ou côté serveur**.
+- **Restrictions des services régionaux** : simuler des coordonnées GPS **ne déverrouille pas, et ne promet pas de déverrouiller, de service système soumis à des restrictions régionales** (comme Apple Intelligence). La disponibilité de ces fonctions dépend de la puce de l'appareil, de la version d'iOS, de la langue du système, des réglages Siri et des politiques côté serveur d'Apple. Selon la [documentation officielle d'Apple](https://support.apple.com/fr-fr/121115), sur les iPhone achetés en Chine continentale, des fonctions comme Apple Intelligence ne sont pas disponibles ; cet outil **ne modifie pas la région du compte Apple, n'altère pas la région de vente du matériel et ne peut pas contourner l'autorisation système ou côté serveur**.
 - **Restauration de la position** : la fermeture normale de la fenêtre ou un clic sur « Restore Real Location » efface activement l'état simulé. En cas de déconnexion inattendue, de plantage ou de terminaison forcée, la restauration peut ne pas avoir pris effet — l'interface continue alors d'avertir ; reconnectez et cliquez sur restaurer, ou redémarrez simplement l'iPhone (un redémarrage réinitialise la localisation simulée).
 - **Apple Watch** : les accessoires appairés comme l'Apple Watch peuvent théoriquement être affectés de manière synchronisée, mais l'auteur ne possède pas de tel appareil pour une vérification pratique et n'a pas écrit de routines spécifiques à la Watch ; les contributions de la communauté pour de telles adaptations sont bienvenues.
 
@@ -126,12 +126,12 @@ Les préréglages sont définis dans [`data/presets.json`](../../data/presets.js
 
 - **Interface** : `src/main.cpp` — application mono-fenêtre C++20 / Win32 / GDI+ à carte et contrôles dessinés maison, compatible DPI.
 - **Moteur** : `backend/bridge.py` — figé avec PyInstaller dans `engine/meridian-engine.exe` ; communique avec l'interface via des tubes anonymes en JSON Lines (commandes sur stdin / événements sur stdout), sans shell et sans ouvrir d'écoute réseau.
-- **Canal appareil** : découverte USB → vérification de l'appairage et du mode développeur → montage de la DDI personnalisée → UserspaceRsdTunnel → DVT LocationSimulation ; la présence USB est vérifiée toutes les 2 secondes pendant une session, et chaque étape possède une limite de temps.
+- **Canal appareil** : découverte USB → vérification de l'appairage et du mode développeur → montage de la DDI personnalisée → UserspaceRsdTunnel → DVT LocationSimulation ; la présence USB est vérifiée toutes les 2 secondes pendant une session, et chaque étape possède une limite de temps, à quelques exceptions près comme le téléchargement de la DDI.
 - Pour la conception détaillée, voir [docs/architecture.md](../architecture.md).
 
 ## Compilation depuis les sources
 
-### 1. Cross-compilation de l'interface C++ sous WSL
+### 1. Compilation croisée de l'interface C++ sous WSL
 
 Recommandé : Ubuntu 24.04 (WSL 2) avec cross-compilation MinGW-w64 :
 

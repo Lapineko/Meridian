@@ -66,7 +66,7 @@ Das Frontend wird nativ mit **C++20 + Win32 + GDI+** gezeichnet und benötigt ke
 
 1. Laden Sie `Meridian-0.1.0-windows-x64.zip` von der [Releases](https://github.com/Lapineko/Meridian/releases)-Seite dieses Repositorys herunter.
 2. **Entpacken Sie das Archiv vollständig** in einen beliebigen Ordner und belassen Sie `Meridian.exe` in seiner relativen Position zu den Ordnern `engine/`, `data/` und `assets/`.
-3. Starten Sie `Meridian.exe` mit einem Doppelklick (die Oberflächensprache folgt dem System; über die Sprachschaltfläche oben rechts lässt sie sich umschalten).
+3. Starten Sie `Meridian.exe` mit einem Doppelklick (die Oberflächensprache folgt dem System; über die Sprachschaltfläche links neben der oberen Registerkartenleiste lässt sie sich umschalten).
 4. Verbinden Sie Ihr iPhone per USB-Datenkabel mit dem PC, entsperren Sie das Telefon und tippen Sie in der Aufforderung auf **„Diesem Computer vertrauen“**.
 5. Stellen Sie sicher, dass der Entwicklermodus auf dem Gerät aktiviert ist (siehe Abschnitt „Entwicklermodus“ unten), und klicken Sie auf **„Scan Devices“**.
 6. Wählen Sie das Gerät in der Dropdown-Liste aus, klicken Sie dann auf eine Ortsvorgabe, auf **„You Are Here“**, um eine ungefähre Koordinate aus Ihrem aktuellen Netzwerk zu übernehmen, oder geben Sie WGS-84-Koordinaten direkt ein, und klicken Sie schließlich auf **„Start Simulation“**.
@@ -93,7 +93,7 @@ Die Software kann über den AMFI-Dienst eine Aktivierungsanfrage für den Entwic
 - **Funktionsweise**: Das Werkzeug ruft über das Standard-DVT-Protokoll die System-Schnittstelle zur Standortsimulation auf und ändert die vom Gerät gemeldete simulierte GPS-Koordinate. Ein erfolgreicher Schnittstellenaufruf bedeutet nur, dass der Protokollablauf abgeschlossen wurde — **keine unabhängige Überprüfung des tatsächlichen Standorts des Geräts**.
 - **Systemversionen**: Der Quellcode erzwingt **iOS 17.4 oder neuer** (ältere Versionen werden ausdrücklich abgelehnt). Die Verfügbarkeit auf neueren Versionen hängt von der Unterstützung durch `pymobiledevice3 11.12.5` und das passende personalisierte Developer Disk Image (DDI) ab; bei der ersten Verbindung muss möglicherweise ein Image für die aktuelle iOS-Version über das Netzwerk heruntergeladen werden.
 - **Verifizierungsstand**: Die Unit-Tests laufen gegen simulierte Geräte und decken Koordinatenprüfung, anonyme Geräteerkennung, Sitzungswiederherstellung, Trennungserkennung usw. ab; **das tatsächliche GPS-Verhalten und die Kompatibilität mit den neuesten iOS-Versionen wurden nicht auf echter Hardware verifiziert** — siehe [docs/verification.md](../verification.md). Dieses Dokument stellt keine Kompatibilitäts- oder Erfolgsgarantie dar.
-- **Regionale Diensteinschränkungen**: Das Simulieren von GPS-Koordinaten **schaltet keine regiongebundenen Systemdienste frei (z. B. Apple Intelligence) und verspricht dies auch nicht**. Die Verfügbarkeit solcher Funktionen hängt vom Gerätechip, der iOS-Version, der Systemsprache, den Siri-Einstellungen und den serverseitigen Richtlinien von Apple ab. Laut [offizieller Apple-Dokumentation](https://support.apple.com/de-de/121115) unterliegen in Festlandchina verkaufte iPhones (Modellnummern mit Endung CH/A) spezifischen Einschränkungen auf Hardware- und Dienstebene; dieses Werkzeug **verändert nicht die Region Ihres Apple-Accounts, manipuliert nicht die Hardware-Verkaufsregion und kann systemseitige oder serverseitige Autorisierung nicht umgehen**.
+- **Regionale Diensteinschränkungen**: Das Simulieren von GPS-Koordinaten **schaltet keine regiongebundenen Systemdienste frei (z. B. Apple Intelligence) und verspricht dies auch nicht**. Die Verfügbarkeit solcher Funktionen hängt vom Gerätechip, der iOS-Version, der Systemsprache, den Siri-Einstellungen und den serverseitigen Richtlinien von Apple ab. Laut [offizieller Apple-Dokumentation](https://support.apple.com/de-de/121115) sind auf in Festlandchina gekauften iPhone-Modellen Funktionen wie Apple Intelligence nicht verfügbar; dieses Werkzeug **verändert nicht die Region Ihres Apple-Accounts, manipuliert nicht die Hardware-Verkaufsregion und kann systemseitige oder serverseitige Autorisierung nicht umgehen**.
 - **Standortwiederherstellung**: Beim normalen Schließen des Fensters oder einem Klick auf „Restore Real Location“ wird der simulierte Zustand aktiv gelöscht. Bei unerwarteter Trennung, einem Absturz oder erzwungener Beendigung kann die Wiederherstellung fehlgeschlagen sein — die Oberfläche warnt in diesem Fall dauerhaft; verbinden Sie das Gerät erneut und klicken Sie auf Wiederherstellen, oder starten Sie das iPhone einfach neu (ein Neustart setzt den simulierten Standort zurück).
 - **Apple Watch**: Gekoppelte Zubehörgeräte wie die Apple Watch können theoretisch synchron betroffen sein; der Autor besitzt jedoch kein solches Gerät zur praktischen Überprüfung und hat keine Watch-spezifischen Routinen geschrieben. Entsprechende Anpassungen durch die Community sind willkommen.
 
@@ -126,12 +126,12 @@ Die Vorgaben sind in [`data/presets.json`](../../data/presets.json) definiert; d
 
 - **Frontend**: `src/main.cpp` — C++20-/Win32-/GDI+-Anwendung mit einem einzigen Fenster, selbst gezeichneter Karte und Steuerelementen, DPI-fähig.
 - **Engine**: `backend/bridge.py` — mit PyInstaller zu `engine/meridian-engine.exe` eingefroren; kommuniziert über anonyme Pipes als JSON Lines mit dem Frontend (Befehle über stdin / Ereignisse über stdout), ohne Shell und ohne Netzwerk-Listener.
-- **Gerätekanal**: USB-Erkennung → Kopplungs- und Entwicklermodusprüfung → Einbinden der personalisierten DDI → UserspaceRsdTunnel → DVT LocationSimulation; während einer Sitzung wird die USB-Präsenz alle 2 Sekunden geprüft, und jeder Schritt hat ein Zeitlimit.
+- **Gerätekanal**: USB-Erkennung → Kopplungs- und Entwicklermodusprüfung → Einbinden der personalisierten DDI → UserspaceRsdTunnel → DVT LocationSimulation; während einer Sitzung wird die USB-Präsenz alle 2 Sekunden geprüft, und jeder Schritt hat ein Zeitlimit – mit wenigen Ausnahmen wie dem DDI-Download.
 - Details zum Design siehe [docs/architecture.md](../architecture.md).
 
 ## Aus dem Quellcode bauen
 
-### 1. C++-Frontend unter WSL cross-kompilieren
+### 1. C++-Frontend unter WSL crosskompilieren
 
 Empfohlen: Ubuntu 24.04 (WSL 2) mit MinGW-w64-Cross-Kompilierung:
 
@@ -155,7 +155,7 @@ py -3.12 -m venv .build/venv
 ./scripts/package.ps1 -Python .build/venv/Scripts/python.exe
 ```
 
-`scripts/package.ps1` führt der Reihe nach aus: vollständige Unit-Tests → Einfrieren der Engine nach `release/Meridian/engine` → Selbsttests von Engine und Frontend (`--self-test`) → Datenschutz- und Sensitivinformation-Audits → Erzeugen von `Meridian-0.1.0-windows-x64.zip`, des Quellarchivs und eines SHA256-Manifests, gefolgt von einem Smoke-Test des portablen Pakets. Der CI-Workflow liegt in [.github/workflows/build.yml](../../.github/workflows/build.yml).
+`scripts/package.ps1` führt der Reihe nach aus: vollständige Unit-Tests → Einfrieren der Engine nach `release/Meridian/engine` → Selbsttests von Engine und Frontend (`--self-test`) → Audits zu Datenschutz und sensiblen Informationen → Erzeugen von `Meridian-0.1.0-windows-x64.zip`, des Quellarchivs und eines SHA256-Manifests, gefolgt von einem Smoke-Test des portablen Pakets. Der CI-Workflow liegt in [.github/workflows/build.yml](../../.github/workflows/build.yml).
 
 ### 3. Kommandozeilen- und Selbsttest-Werkzeuge
 

@@ -66,7 +66,7 @@
 
 1. 从本仓库 [Releases](https://github.com/Lapineko/Meridian/releases) 页面下载 `Meridian-0.1.0-windows-x64.zip`。
 2. 将压缩包**完整解压**到任意目录，保持 `Meridian.exe` 与 `engine/`、`data/`、`assets/` 等文件夹的相对位置不变。
-3. 双击运行 `Meridian.exe`（界面语言跟随系统，也可点击右上角语言按钮切换）。
+3. 双击运行 `Meridian.exe`（界面语言跟随系统，也可点击顶部标签栏左侧的语言按钮切换）。
 4. 用 USB 数据线将 iPhone 连接到电脑，解锁手机并在弹出提示中点选**“信任此电脑”**。
 5. 确认设备已开启“开发者模式”（见下方“开发者模式说明”一节），点击**「扫描设备」**。
 6. 在下拉列表中选取设备，然后点击地标预设、点击**「阁下在此」**获取当前网络的大致坐标，或直接输入 WGS 84 经纬度，最后点击**「开始定位」**。
@@ -93,7 +93,7 @@
 - **工作原理**：本工具通过标准 DVT 协议调用系统的位置模拟接口，修改设备上报的模拟 GPS 坐标。接口调用成功仅表示协议流程完成，**不代表已独立验证设备的实际定位结果**。
 - **系统版本**：源码强制要求 **iOS 17.4 及以上**（更低版本会被明确拒绝）。更高版本的可用性取决于 `pymobiledevice3 11.12.5` 及对应个性化开发者镜像（DDI）的支持情况；首次连接时可能需要联网下载与当前 iOS 版本匹配的镜像。
 - **验证状态**：单元测试使用模拟设备，覆盖坐标校验、匿名设备发现、会话恢复、断连检测等逻辑；**项目尚未在真机上验证实际 GPS 行为与最新 iOS 版本的兼容性**，详见 [docs/verification.md](docs/verification.md)。本文档不构成任何兼容性或成功保证。
-- **区域服务限制**：模拟 GPS 坐标**不会、也不承诺解锁任何受地区限制的系统服务**（如 Apple Intelligence）。此类功能的可用性取决于设备芯片、系统版本、系统语言、Siri 设置及 Apple 服务器端策略。依据 [Apple 官方说明](https://support.apple.com/zh-cn/121115)，中国大陆发售的 iPhone（型号以 CH/A 结尾）在硬件与服务层面存在特定限制；本工具**不修改 Apple 账户地区、不篡改硬件销售区域，也无法突破系统级或服务器端鉴权**。
+- **区域服务限制**：模拟 GPS 坐标**不会、也不承诺解锁任何受地区限制的系统服务**（如 Apple Intelligence）。此类功能的可用性取决于设备芯片、系统版本、系统语言、Siri 设置及 Apple 服务器端策略。依据 [Apple 官方说明](https://support.apple.com/zh-cn/121115)，在中国大陆购买的 iPhone 机型上，Apple Intelligence 等部分功能不可用；本工具**不修改 Apple 账户地区、不篡改硬件销售区域，也无法突破系统级或服务器端鉴权**。
 - **位置恢复**：正常关闭窗口或点击「恢复真实定位」时，程序会主动清除模拟状态。若发生异常断开、崩溃或强制终止，恢复可能未生效——此时界面会持续警告，请重新连接后点击恢复，或直接重启 iPhone（重启可重置模拟定位）。
 - **Apple Watch**：配对的 Apple Watch 等配件理论上可能同步受到影响，但作者尚未持有相关设备进行实机验证，也未编写 Watch 专用指令；相关适配欢迎社区贡献。
 
@@ -126,7 +126,7 @@
 
 - **前端**：`src/main.cpp` — C++20 / Win32 / GDI+ 单窗口应用，自绘地图与控件，支持 DPI 缩放。
 - **引擎**：`backend/bridge.py` — 通过 PyInstaller 冻结为 `engine/meridian-engine.exe`；与前端经由匿名管道传输 JSON Lines（stdin 命令 / stdout 事件），不经过 shell，不开放任何网络监听。
-- **设备通道**：USB 发现 → 配对与开发者模式检查 → 挂载个性化 DDI → UserspaceRsdTunnel → DVT LocationSimulation；会话期间每 2 秒检查 USB 连接状态，所有步骤均有超时上限。
+- **设备通道**：USB 发现 → 配对与开发者模式检查 → 挂载个性化 DDI → UserspaceRsdTunnel → DVT LocationSimulation；会话期间每 2 秒检查 USB 连接状态；除 DDI 下载等个别步骤外，各步骤均有超时上限。
 - 详细设计见 [docs/architecture.md](docs/architecture.md)。
 
 ## 从源码构建

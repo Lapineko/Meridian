@@ -35,7 +35,7 @@
 
 前端使用 **C++20 + Win32 + GDI+** 原生繪製，不依賴 Electron、Qt 或 WebView2 等執行環境；設備通訊由封裝為獨立處理程序的 Python 引擎完成，固定採用 `pymobiledevice3 11.12.5`。介面自繪向量世界地圖（Natural Earth 資料）並內建 9 個 Apple 地標預設；介面語言支援簡體中文、繁體中文與 English，可跟隨系統自動切換。
 
-> 本項目為獨立開源工具，與 Apple Inc. 無任何官方關聯。
+> 本專案為獨立開源工具，與 Apple Inc. 無任何官方關聯。
 
 ## 核心特性
 
@@ -50,9 +50,9 @@
 
 ## 介面一覽
 
-| 定位工作台 | 連線指南 | 關於與隱私 |
+| 定位工作台 | 連接指南 | 關於與私隱 |
 | :---: | :---: | :---: |
-| ![定位工作台](../screenshot.png) | ![連線指南](../guide.png) | ![關於與隱私](../privacy.png) |
+| ![定位工作台](../screenshot.png) | ![連接指南](../guide.png) | ![關於與私隱](../privacy.png) |
 
 ## 快速上手
 
@@ -66,7 +66,7 @@
 
 1. 從本倉庫 [Releases](https://github.com/Lapineko/Meridian/releases) 頁面下載 `Meridian-0.1.0-windows-x64.zip`。
 2. 將壓縮包**完整解壓縮**到任意目錄，保持 `Meridian.exe` 與 `engine/`、`data/`、`assets/` 等資料夾的相對位置不變。
-3. 按兩下執行 `Meridian.exe`（介面語言跟隨系統，也可點擊右上角語言按鈕切換）。
+3. 按兩下執行 `Meridian.exe`（介面語言跟隨系統，也可點擊頂部標籤列左側的語言按鈕切換）。
 4. 用 USB 資料線將 iPhone 連接到電腦，解鎖手機並在彈出提示中點選**「信任此電腦」**。
 5. 確認設備已開啟「開發者模式」（見下方「開發者模式說明」一節），點擊**「掃描設備」**。
 6. 在下拉式選單中選取設備，然後點擊地標預設、點擊**「閣下在此」**取得目前網路的大致座標，或直接輸入 WGS 84 經緯度，最後點擊**「開始定位」**。
@@ -92,8 +92,8 @@
 
 - **運作原理**：本工具透過標準 DVT 協定呼叫系統的位置模擬介面，修改設備回報的模擬 GPS 座標。介面呼叫成功僅表示協定流程完成，**不代表已獨立驗證設備的實際定位結果**。
 - **系統版本**：原始碼強制要求 **iOS 17.4 及以上**（更低版本會被明確拒絕）。更高版本的可用性取決於 `pymobiledevice3 11.12.5` 及對應個人化開發者映像檔（DDI）的支援情況；首次連線時可能需要連網下載與目前 iOS 版本相符的映像檔。
-- **驗證狀態**：單元測試使用模擬設備，涵蓋座標校驗、匿名設備探索、工作階段還原、斷線偵測等邏輯；**項目尚未在真機上驗證實際 GPS 行為與最新 iOS 版本的相容性**，詳見 [docs/verification.md](../verification.md)。本文檔不構成任何相容性或成功保證。
-- **區域服務限制**：模擬 GPS 座標**不會、也不承諾解鎖任何受地區限制的系統服務**（如 Apple Intelligence）。此類功能的可用性取決於設備晶片、系統版本、系統語言、Siri 設定及 Apple 伺服器端策略。依據 [Apple 官方說明](https://support.apple.com/zh-tw/121115)，中國大陸發售的 iPhone（型號以 CH/A 結尾）在硬體與服務層面存在特定限制；本工具**不修改 Apple 帳戶地區、不竄改硬體銷售區域，也無法突破系統級或伺服器端鑑權**。
+- **驗證狀態**：單元測試使用模擬設備，涵蓋座標校驗、匿名設備探索、工作階段還原、斷線偵測等邏輯；**專案尚未在真機上驗證實際 GPS 行為與最新 iOS 版本的相容性**，詳見 [docs/verification.md](../verification.md)。本文檔不構成任何相容性或成功保證。
+- **區域服務限制**：模擬 GPS 座標**不會、也不承諾解鎖任何受地區限制的系統服務**（如 Apple Intelligence）。此類功能的可用性取決於設備晶片、系統版本、系統語言、Siri 設定及 Apple 伺服器端策略。依據 [Apple 官方說明](https://support.apple.com/zh-tw/121115)，在中國大陸購買的 iPhone 機型上，Apple Intelligence 等部分功能無法使用；本工具**不修改 Apple 帳戶地區、不竄改硬體銷售區域，也無法突破系統級或伺服器端鑑權**。
 - **位置還原**：正常關閉視窗或點擊「恢復真實定位」時，程式會主動清除模擬狀態。若發生異常斷線、當機或強制終止，還原可能未生效——此時介面會持續警告，請重新連線後點擊還原，或直接重新開機 iPhone（重新開機可重設模擬定位）。
 - **Apple Watch**：配對的 Apple Watch 等配件理論上可能同步受到影響，但作者尚未持有相關設備進行實機驗證，也未編寫 Watch 專用指令；相關適配歡迎社群貢獻。
 
@@ -105,13 +105,13 @@
 | :--- | :--- | ---: | ---: |
 | 美國 | Apple Park 總部園區 | 37.334643 | -122.008972 |
 | 美國 | Apple Park Visitor Center | 37.332890 | -122.005200 |
-| 中國香港 | Apple ifc mall | 22.284630 | 114.159172 |
+| 香港 | Apple ifc mall | 22.284630 | 114.159172 |
 | 日本 | Apple Marunouchi | 35.680176 | 139.763855 |
 | 英國 | Apple Regent Street | 51.514240 | -0.142140 |
 | 德國 | Apple Kurfürstendamm | 52.503630 | 13.328650 |
 | 法國 | Apple Champs-Élysées | 48.872217 | 2.301233 |
 | 新加坡 | Apple Marina Bay Sands | 1.283286 | 103.857547 |
-| 澳大利亞 | Apple Sydney | -33.868890 | 151.206780 |
+| 澳洲 | Apple Sydney | -33.868890 | 151.206780 |
 
 ## 隱私權與網路透明度
 
@@ -126,7 +126,7 @@
 
 - **前端**：`src/main.cpp` — C++20 / Win32 / GDI+ 單視窗應用程式，自繪地圖與控制項，支援 DPI 縮放。
 - **引擎**：`backend/bridge.py` — 透過 PyInstaller 封裝為 `engine/meridian-engine.exe`；與前端經由匿名管道傳輸 JSON Lines（stdin 命令 / stdout 事件），不經過 shell，不開啟任何網路監聽。
-- **設備通道**：USB 探索 → 配對與開發者模式檢查 → 掛載個人化 DDI → UserspaceRsdTunnel → DVT LocationSimulation；工作階段期間每 2 秒檢查 USB 連線狀態，所有步驟均有逾時上限。
+- **設備通道**：USB 探索 → 配對與開發者模式檢查 → 掛載個人化 DDI → UserspaceRsdTunnel → DVT LocationSimulation；工作階段期間每 2 秒檢查 USB 連線狀態；除 DDI 下載等個別步驟外，各步驟均有逾時上限。
 - 詳細設計見 [docs/architecture.md](../architecture.md)。
 
 ## 從原始碼建置
@@ -164,7 +164,7 @@ py -3.12 -m venv .build/venv
 - `Meridian.exe --self-test report.json`：執行原生介面自檢；`Meridian.exe --render-preview out.png [頁面 0-2] [語言 0-2]`：離屏轉譯介面預覽圖。
 - `engine/meridian-engine.exe --self-test`：封裝引擎的純匯入自檢（不連線設備）。
 
-## 参與貢獻
+## 參與貢獻
 
 歡迎改進相容性、無障礙功能、地圖互動與文案，約定見 [CONTRIBUTING.md](../../CONTRIBUTING.md)。要點：
 
@@ -176,7 +176,7 @@ py -3.12 -m venv .build/venv
 ## 免責聲明與使用規範
 
 > [!IMPORTANT]
-> 本項目為開源的行動開發測試與技術研究工具。
+> 本專案為開源的行動開發測試與技術研究工具。
 
 1. **用途限制**：僅供行動應用開發者進行 LBS 情境除錯、跨區域地圖業務測試，以及底層通訊協定的學術研究。
 2. **禁止濫用**：不得將本軟體用於任何違反法律法規、侵犯第三方合法權益或破壞公平競爭的行為，包括但不限於：
@@ -184,13 +184,13 @@ py -3.12 -m venv .build/venv
    - 企業單位行動考勤軟體的虛假定位與打卡欺詐；
    - 破壞線上遊戲公平性的外掛、作弊或刷取利益行為；
    - 規避監管政策或違反第三方服務條款（ToS）的行為。
-3. **責任豁免**：項目作者與貢獻者不對任何個人或組織因直接或間接使用、傳播本軟體所導致的法律糾紛、行政處罰、帳號封鎖、資料損失或硬體故障承擔責任。下載、複製、編譯或執行本軟體，即視為您已閱讀、理解並同意遵守本規範。
+3. **責任豁免**：專案作者與貢獻者不對任何個人或組織因直接或間接使用、傳播本軟體所導致的法律糾紛、行政處罰、帳號封鎖、資料損失或硬體故障承擔責任。下載、複製、編譯或執行本軟體，即視為您已閱讀、理解並同意遵守本規範。
 
 ## 授權條款與致謝
 
-- 本項目採用 **[GPL-3.0-or-later](../../LICENSE)** 授權條款開源。
+- 本專案採用 **[GPL-3.0-or-later](../../LICENSE)** 授權條款開源。
 - 設備通訊協定基於 [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) 11.12.5（GPL-3.0-or-later）。
 - JSON 解析使用 [nlohmann/json](https://github.com/nlohmann/json) 3.12.0（MIT，原始碼內建於 `third_party/`）。
 - 地圖資料使用 [Natural Earth](https://www.naturalearthdata.com/) 1:110m 陸地資料（公有領域）。
 - 其餘第三方依賴及授權條款全文見 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) 與發佈包內的 `licenses/` 目錄。
-- 本項目為獨立開源工具，與 Apple Inc. 無任何官方關聯或商業隸屬。
+- 本專案為獨立開源工具，與 Apple Inc. 無任何官方關聯或商業隸屬。

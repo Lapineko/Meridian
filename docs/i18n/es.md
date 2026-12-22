@@ -33,7 +33,7 @@
 
 **Meridian** es una herramienta de simulación y depuración de la ubicación de iOS destinada a desarrolladores y probadores de aplicaciones móviles, que se ejecuta en el escritorio de Windows. Basada en el protocolo de depuración oficial DVT (Developer Tools) de Apple, transmite por USB una coordenada WGS 84 especificada como ubicación simulada a un iPhone o iPad, para depurar el comportamiento LBS de las aplicaciones, la representación de mapas y la lógica de zonas horarias en distintas regiones geográficas.
 
-La interfaz se dibuja de forma nativa con **C++20 + Win32 + GDI+**, sin depender de entornos de ejecución como Electron, Qt o WebView2; la comunicación con el dispositivo la realiza un motor Python congelado en un proceso independiente, fijado a `pymobiledevice3 11.12.5`. La interfaz dibuja su propio mapa vectorial del mundo (datos de Natural Earth) e integra 9 preajustes de lugares emblemáticos de Apple. La aplicación ofrece su interfaz en chino simplificado, chino tradicional e inglés (detección automática según el idioma de Windows); los nombres de botones citados en este documento corresponden a la interfaz en inglés.
+La interfaz se dibuja de forma nativa con **C++20 + Win32 + GDI+**, sin depender de entornos de ejecución como Electron, Qt o WebView2; la comunicación con el dispositivo la realiza un motor Python empaquetado en un proceso independiente, fijado a `pymobiledevice3 11.12.5`. La interfaz dibuja su propio mapa vectorial del mundo (datos de Natural Earth) e integra 9 preajustes de lugares emblemáticos de Apple. La aplicación ofrece su interfaz en chino simplificado, chino tradicional e inglés (detección automática según el idioma de Windows); los nombres de botones citados en este documento corresponden a la interfaz en inglés.
 
 > Meridian es una herramienta independiente de código abierto, sin ninguna afiliación oficial con Apple Inc.
 
@@ -66,7 +66,7 @@ La interfaz se dibuja de forma nativa con **C++20 + Win32 + GDI+**, sin depender
 
 1. Descarga `Meridian-0.1.0-windows-x64.zip` desde la página [Releases](https://github.com/Lapineko/Meridian/releases) de este repositorio.
 2. **Extrae el archivo completamente** en una carpeta cualquiera, manteniendo `Meridian.exe` en su posición relativa a las carpetas `engine/`, `data/` y `assets/`.
-3. Haz doble clic en `Meridian.exe` para iniciarlo (el idioma de la interfaz sigue al sistema; también puedes cambiarlo con el botón de idioma de la esquina superior derecha).
+3. Haz doble clic en `Meridian.exe` para iniciarlo (el idioma de la interfaz sigue al sistema; también puedes cambiarlo con el botón de idioma situado a la izquierda de la barra de pestañas superior).
 4. Conecta tu iPhone al PC con un cable USB, desbloquéalo y pulsa **«Confiar en este ordenador»** en el aviso.
 5. Comprueba que el modo de desarrollador está activado en el dispositivo (véase la sección «Modo de desarrollador» más abajo) y haz clic en **«Scan Devices»**.
 6. Selecciona el dispositivo en la lista desplegable y después haz clic en un preajuste de lugar, en **«You Are Here»** para rellenar una coordenada aproximada de tu red actual, o introduce directamente coordenadas WGS 84, y finalmente haz clic en **«Start Simulation»**.
@@ -93,7 +93,7 @@ El software puede enviar una solicitud de activación del modo de desarrollador 
 - **Funcionamiento**: la herramienta llama a la interfaz del sistema de simulación de ubicación mediante el protocolo DVT estándar, modificando la coordenada GPS simulada que informa el dispositivo. Una llamada correcta a la interfaz solo significa que el flujo del protocolo se completó — **no es una verificación independiente de la ubicación real del dispositivo**.
 - **Versiones del sistema**: el código fuente exige **iOS 17.4 o posterior** (las versiones anteriores se rechazan explícitamente). La disponibilidad en versiones más recientes depende del soporte de `pymobiledevice3 11.12.5` y de la imagen de disco de desarrollador personalizada (DDI) correspondiente; la primera conexión puede requerir descargar por red una imagen que coincida con la versión actual de iOS.
 - **Estado de la verificación**: las pruebas unitarias se ejecutan contra dispositivos simulados y cubren la validación de coordenadas, el descubrimiento anónimo de dispositivos, la restauración de sesiones, la detección de desconexión, etc.; **el comportamiento GPS real y la compatibilidad con las últimas versiones de iOS no se han verificado en hardware real** — véase [docs/verification.md](../verification.md). Este documento no constituye ninguna garantía de compatibilidad o de éxito.
-- **Restricciones de servicios regionales**: simular coordenadas GPS **no desbloquea, ni promete desbloquear, ningún servicio del sistema sujeto a restricciones regionales** (como Apple Intelligence). La disponibilidad de estas funciones depende del chip del dispositivo, la versión de iOS, el idioma del sistema, los ajustes de Siri y las políticas del lado del servidor de Apple. Según la [documentación oficial de Apple](https://support.apple.com/es-es/121115), los iPhone vendidos en China continental (números de modelo terminados en CH/A) tienen restricciones específicas a nivel de hardware y de servicios; esta herramienta **no modifica la región de la cuenta de Apple, no altera la región de venta del hardware y no puede eludir la autorización a nivel de sistema o de servidor**.
+- **Restricciones de servicios regionales**: simular coordenadas GPS **no desbloquea, ni promete desbloquear, ningún servicio del sistema sujeto a restricciones regionales** (como Apple Intelligence). La disponibilidad de estas funciones depende del chip del dispositivo, la versión de iOS, el idioma del sistema, los ajustes de Siri y las políticas del lado del servidor de Apple. Según la [documentación oficial de Apple](https://support.apple.com/es-es/121115), en los iPhone comprados en China continental no están disponibles funciones como Apple Intelligence; esta herramienta **no modifica la región de la cuenta de Apple, no altera la región de venta del hardware y no puede eludir la autorización a nivel de sistema o de servidor**.
 - **Restauración de la ubicación**: al cerrar la ventana con normalidad o hacer clic en «Restore Real Location», el programa borra activamente el estado simulado. Si se produce una desconexión inesperada, un fallo o una terminación forzada, es posible que la restauración no se haya efectuado — en ese caso la interfaz sigue mostrando una advertencia; vuelve a conectar y haz clic en restaurar, o simplemente reinicia el iPhone (un reinicio restablece la ubicación simulada).
 - **Apple Watch**: los accesorios vinculados como el Apple Watch podrían verse afectados sincrónicamente en teoría, pero el autor no posee un dispositivo de este tipo para verificarlo en la práctica ni ha escrito rutinas específicas para el Watch; se agradecen las contribuciones de la comunidad para tales adaptaciones.
 
@@ -124,9 +124,9 @@ Los preajustes se definen en [`data/presets.json`](../../data/presets.json); las
 
 ## Arquitectura
 
-- **Interfaz**: `src/main.cpp` — aplicación de una sola ventana en C++20 / Win32 / GDI+, con mapa y controles dibujados por propia mano y compatibilidad con DPI.
-- **Motor**: `backend/bridge.py` — congelado con PyInstaller en `engine/meridian-engine.exe`; se comunica con la interfaz mediante tuberías anónimas en formato JSON Lines (comandos por stdin / eventos por stdout), sin shell y sin abrir ningún listener de red.
-- **Canal del dispositivo**: descubrimiento USB → comprobación de vinculación y del modo de desarrollador → montaje de la DDI personalizada → UserspaceRsdTunnel → DVT LocationSimulation; durante una sesión se comprueba la presencia USB cada 2 segundos y cada paso tiene un límite de tiempo.
+- **Interfaz**: `src/main.cpp` — aplicación de una sola ventana en C++20 / Win32 / GDI+, con mapa y controles de dibujo propio y compatibilidad con DPI.
+- **Motor**: `backend/bridge.py` — empaquetado con PyInstaller en `engine/meridian-engine.exe`; se comunica con la interfaz mediante tuberías anónimas en formato JSON Lines (comandos por stdin / eventos por stdout), sin shell y sin abrir ningún listener de red.
+- **Canal del dispositivo**: descubrimiento USB → comprobación de vinculación y del modo de desarrollador → montaje de la DDI personalizada → UserspaceRsdTunnel → DVT LocationSimulation; durante una sesión se comprueba la presencia USB cada 2 segundos y cada paso tiene un límite de tiempo, con algunas excepciones como la descarga de la DDI.
 - Para el diseño detallado, véase [docs/architecture.md](../architecture.md).
 
 ## Compilación desde el código fuente
@@ -144,7 +144,7 @@ bash scripts/build-wsl.sh
 
 El resultado se escribe en `.build/windows/Meridian.exe`, enlazado estáticamente con el runtime de GCC.
 
-### 2. Congelación del motor Python y empaquetado en Windows
+### 2. Empaquetado del motor Python en Windows
 
 Ejecuta lo siguiente en Windows PowerShell (Python 3.12 x64), en orden:
 
@@ -155,14 +155,14 @@ py -3.12 -m venv .build/venv
 ./scripts/package.ps1 -Python .build/venv/Scripts/python.exe
 ```
 
-`scripts/package.ps1` realiza, en orden: la suite completa de pruebas unitarias → la congelación del motor en `release/Meridian/engine` → las autopruebas del motor y de la interfaz (`--self-test`) → las auditorías de privacidad e información sensible → la generación de `Meridian-0.1.0-windows-x64.zip`, del archivo fuente y de un manifiesto de sumas SHA256, seguido de una prueba de humo del paquete portable. El flujo de CI está en [.github/workflows/build.yml](../../.github/workflows/build.yml).
+`scripts/package.ps1` realiza, en orden: la suite completa de pruebas unitarias → el empaquetado del motor en `release/Meridian/engine` → las autopruebas del motor y de la interfaz (`--self-test`) → las auditorías de privacidad e información sensible → la generación de `Meridian-0.1.0-windows-x64.zip`, del archivo fuente y de un manifiesto de sumas SHA256, seguido de una prueba de humo del paquete portable. El flujo de CI está en [.github/workflows/build.yml](../../.github/workflows/build.yml).
 
 ### 3. Herramientas de línea de comandos y autopruebas
 
 - `ios_location_tool.py`: frontend de línea de comandos opcional, p. ej. `python ios_location_tool.py --preset 1`, `python ios_location_tool.py --lat 37.334643 --lon -122.008972` o `--clear` (requiere instalar antes las dependencias de `requirements.txt`).
 - `diagnose_system.py`: imprime una autoprueba de dependencias en formato JSON (sistema, versiones de Python y de pymobiledevice3, resultado de la validación de coordenadas).
 - `Meridian.exe --self-test report.json`: ejecuta la autoprueba de la interfaz nativa; `Meridian.exe --render-preview out.png [página 0-2] [idioma 0-2]`: renderiza una vista previa de la interfaz fuera de pantalla.
-- `engine/meridian-engine.exe --self-test`: autoprueba de solo importación del motor congelado (no conecta ningún dispositivo).
+- `engine/meridian-engine.exe --self-test`: autoprueba de solo importación del motor empaquetado (no conecta ningún dispositivo).
 
 ## Contribuir
 

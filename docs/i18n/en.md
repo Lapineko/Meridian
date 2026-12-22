@@ -50,9 +50,9 @@ The frontend is drawn natively with **C++20 + Win32 + GDI+**, with no Electron, 
 
 ## Interface Preview
 
-| Workspace | Connection Guide | About & Privacy |
+| Workspace | Guide | About & Privacy |
 | :---: | :---: | :---: |
-| ![Workspace](../screenshot.png) | ![Connection Guide](../guide.png) | ![About & Privacy](../privacy.png) |
+| ![Workspace](../screenshot.png) | ![Guide](../guide.png) | ![About & Privacy](../privacy.png) |
 
 ## Quick Start
 
@@ -66,7 +66,7 @@ The frontend is drawn natively with **C++20 + Win32 + GDI+**, with no Electron, 
 
 1. Download `Meridian-0.1.0-windows-x64.zip` from the [Releases](https://github.com/Lapineko/Meridian/releases) page of this repository.
 2. **Extract the archive completely** to any folder, keeping `Meridian.exe` in place relative to the `engine/`, `data/`, and `assets/` folders.
-3. Double-click `Meridian.exe` to launch it (the UI language follows the system; you can also switch with the language button in the top-right corner).
+3. Double-click `Meridian.exe` to launch it (the UI language follows the system; you can also switch with the language button to the left of the top tab bar).
 4. Connect your iPhone to the PC with a USB data cable, unlock the phone, and tap **"Trust This Computer"** in the prompt.
 5. Make sure Developer Mode is enabled on the device (see the "Developer Mode" section below), then click **"Scan Devices"**.
 6. Select the device from the dropdown, then click a landmark preset, click **"You Are Here"** to fill in an approximate coordinate from your current network, or type WGS 84 coordinates directly, and finally click **"Start Simulation"**.
@@ -90,10 +90,10 @@ The software can send a Developer Mode enable request to the selected device via
 
 ## Scope, Limits & Compatibility
 
-- **How it works**: the tool calls the system's location simulation interface through the standard DVT protocol, changing the simulated GPS coordinate the device reports. A successful interface call only means the protocol flow completed — **it is not an independently verified fix of the device's actual location**.
+- **How it works**: the tool calls the system's location simulation interface through the standard DVT protocol, changing the simulated GPS coordinate the device reports. A successful interface call only means the protocol flow completed — **it is not an independently verified GPS fix of the device's actual location**.
 - **OS versions**: the source code enforces **iOS 17.4 or later** (older versions are explicitly rejected). Availability on newer versions depends on support in `pymobiledevice3 11.12.5` and the matching personalized Developer Disk Image (DDI); the first connection may need to download an image matching the current iOS version over the network.
 - **Verification status**: unit tests run against simulated devices and cover coordinate validation, anonymous device discovery, session restoration, unplug detection, and similar logic; **actual GPS behavior and compatibility with the latest iOS versions have not been verified on real hardware** — see [docs/verification.md](../verification.md). This document provides no compatibility or success guarantee.
-- **Regional service restrictions**: simulating GPS coordinates **does not and cannot promise to unlock any region-gated system service** (such as Apple Intelligence). The availability of such features depends on the device chip, iOS version, system language, Siri settings, and Apple's server-side policies. According to [Apple's official documentation](https://support.apple.com/en-us/121115), iPhones sold in mainland China (model numbers ending in CH/A) face specific hardware- and service-level restrictions; this tool **does not modify your Apple Account region, does not tamper with the hardware sales region, and cannot bypass system-level or server-side authorization**.
+- **Regional service restrictions**: simulating GPS coordinates **does not and cannot promise to unlock any region-gated system service** (such as Apple Intelligence). The availability of such features depends on the device chip, iOS version, system language, Siri settings, and Apple's server-side policies. According to [Apple's official documentation](https://support.apple.com/en-us/121115), on iPhone models purchased in mainland China, features such as Apple Intelligence are not available; this tool **does not modify your Apple Account region, does not tamper with the hardware sales region, and cannot bypass system-level or server-side authorization**.
 - **Location restoration**: closing the window normally or clicking "Restore Real Location" actively clears the simulated state. If an unexpected disconnect, crash, or forced termination occurs, restoration may not have taken effect — the UI keeps warning you in that case; reconnect and click restore, or simply reboot the iPhone (a reboot resets the simulated location).
 - **Apple Watch**: paired accessories such as Apple Watch may theoretically be affected synchronously, but the author does not own such a device for hands-on verification and has not written Watch-specific routines; community contributions for such adaptations are welcome.
 
@@ -126,7 +126,7 @@ Presets are defined in [`data/presets.json`](../../data/presets.json); coordinat
 
 - **Frontend**: `src/main.cpp` — a C++20 / Win32 / GDI+ single-window application with a custom-drawn map and controls, DPI-aware.
 - **Engine**: `backend/bridge.py` — frozen with PyInstaller into `engine/meridian-engine.exe`; communicates with the frontend over anonymous pipes as JSON Lines (commands on stdin / events on stdout), without a shell and without opening any network listener.
-- **Device channel**: USB discovery → pairing and Developer Mode check → personalized DDI mount → UserspaceRsdTunnel → DVT LocationSimulation; USB presence is checked every 2 seconds during a session, and every step has a timeout bound.
+- **Device channel**: USB discovery → pairing and Developer Mode check → personalized DDI mount → UserspaceRsdTunnel → DVT LocationSimulation; USB presence is checked every 2 seconds during a session, and every step has a timeout bound except for a few, such as the DDI download.
 - For the detailed design, see [docs/architecture.md](../architecture.md).
 
 ## Building from Source
